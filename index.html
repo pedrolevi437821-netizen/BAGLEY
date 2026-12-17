@@ -188,19 +188,97 @@ button:hover {
 </div>
 
 <script>
-function enviarComando() {
-    const campo = document.getElementById("comando");
-    const comando = campo.value;
+function responder(comando) {
+    const texto = comando.toLowerCase().trim();
 
-    if (comando.trim() === "") {
+    if (
+        texto.includes("olá") ||
+        texto.includes("oi") ||
+        texto.includes("bom dia") ||
+        texto.includes("boa tarde")
+    ) {
+        return "Olá! É um prazer falar com você novamente. BAGLEY está pronto para ajudar.";
+    }
+
+    if (texto.includes("seu nome") || texto.includes("quem é você")) {
+        return "Meu nome é BAGLEY. Sou seu assistente pessoal e estou pronto para receber suas instruções.";
+    }
+
+    if (texto.includes("horas") || texto.includes("horário")) {
+        return "Agora são " + new Date().toLocaleTimeString("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit"
+        }) + ".";
+    }
+
+    if (texto.includes("data") || texto.includes("dia de hoje")) {
+        return "Hoje é " + new Date().toLocaleDateString("pt-BR") + ".";
+    }
+
+    if (texto.includes("ajuda") || texto.includes("comandos")) {
+        return "Você pode me perguntar meu nome, pedir as horas, consultar a data ou simplesmente conversar comigo. Ainda estou em desenvolvimento.";
+    }
+
+    if (texto.includes("obrigado") || texto.includes("obrigada")) {
+        return "Sempre à disposição. Pode contar comigo.";
+    }
+
+    return "Recebi sua solicitação: " + comando +
+    ". Ainda estou aprendendo novas funções. Em breve poderei ajudar com isso.";
+}
+
+function falar(mensagem) {
+    if (!("speechSynthesis" in window)) {
+        alert("Seu navegador não suporta reprodução de voz.");
         return;
     }
 
-    document.getElementById("resposta").innerText =
-        "Comando recebido: " + comando;
+    window.speechSynthesis.cancel();
+
+    const fala = new SpeechSynthesisUtterance(mensagem);
+    fala.lang = "pt-BR";
+    fala.rate = 0.93;
+    fala.pitch = 0.85;
+    fala.volume = 1;
+
+    const vozes = window.speechSynthesis.getVoices();
+
+    const vozMasculina = vozes.find(voz =>
+        voz.lang.toLowerCase().startsWith("pt-br") &&
+        /male|mascul|daniel|ricardo|antonio|lucas|jorge/i.test(voz.name)
+    );
+
+    const vozPortugues = vozes.find(voz =>
+        voz.lang.toLowerCase().startsWith("pt-br")
+    );
+
+    fala.voice = vozMasculina || vozPortugues || null;
+
+    window.speechSynthesis.speak(fala);
+}
+
+function enviarComando() {
+    const campo = document.getElementById("comando");
+    const resposta = document.getElementById("resposta");
+
+    const comando = campo.value.trim();
+
+    if (!comando) return;
+
+    const mensagem = responder(comando);
+
+    resposta.innerText = "BAGLEY: " + mensagem;
+
+    falar(mensagem);
 
     campo.value = "";
 }
+
+document.getElementById("comando").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        enviarComando();
+    }
+});
 </script>
 
 </body>
