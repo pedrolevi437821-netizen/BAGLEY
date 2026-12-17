@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>F.R.I.D.A.Y | AI SYSTEM</title>
 
 <style>
@@ -25,7 +26,6 @@ body {
     position: relative;
 }
 
-/* Grade tecnológica */
 body::before {
     content: "";
     position: fixed;
@@ -37,7 +37,6 @@ body::before {
     pointer-events: none;
 }
 
-/* Linhas de monitoramento */
 body::after {
     content: "";
     position: fixed;
@@ -79,7 +78,30 @@ h1 {
     font-size: 10px;
     letter-spacing: 5px;
     color: #638e91;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
+}
+
+.clock {
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid rgba(0,220,190,.2);
+    background: rgba(10,25,30,.55);
+    box-shadow: 0 0 20px rgba(0,220,190,.05);
+}
+
+#hora {
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #00e0b0;
+    text-shadow: 0 0 15px rgba(0,220,190,.3);
+}
+
+#data {
+    margin-top: 8px;
+    color: #8baeb0;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 .status {
@@ -133,6 +155,7 @@ button:hover {
     color: #9bdad0;
     margin-top: 20px;
     overflow-wrap: anywhere;
+    line-height: 1.6;
 }
 
 .footer {
@@ -150,23 +173,35 @@ button:hover {
     h1 {
         font-size: 32px;
     }
+
+    #hora {
+        font-size: 29px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-    <img src="bagley-logo.png" alt="Logo BAGLEY" class="logo">
+    <img src="bagley-logo.png" alt="Logo FRIDAY" class="logo">
 
-    <h1>BAGLEY</h1>
+    <h1>F.R.I.D.A.Y.</h1>
 
-    <div class="subtitle">ARTIFICIAL INTELLIGENCE SYSTEM</div>
+    <div class="subtitle">
+        ARTIFICIAL INTELLIGENCE SYSTEM
+    </div>
+
+    <div class="clock">
+        <div id="hora">00:00:00</div>
+        <div id="data">Carregando data...</div>
+    </div>
 
     <p class="status">● SISTEMA INICIALIZADO</p>
 
     <div class="message">
-        Olá! Sou o BAGLEY.
+        Olá! Sou a FRIDAY.
         <br>
         Estou aguardando suas instruções.
     </div>
@@ -182,12 +217,42 @@ button:hover {
     <p id="resposta"></p>
 
     <div class="footer">
-        BAGLEY SYSTEM // ONLINE
+        FRIDAY SYSTEM // ONLINE
+        <br><br>
+        PERSONAL ASSISTANT
     </div>
 
 </div>
 
 <script>
+
+// RELÓGIO E DATA
+
+function atualizarRelogio() {
+    const agora = new Date();
+
+    document.getElementById("hora").innerText =
+        agora.toLocaleTimeString("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+    document.getElementById("data").innerText =
+        agora.toLocaleDateString("pt-BR", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+atualizarRelogio();
+setInterval(atualizarRelogio, 1000);
+
+
+// SISTEMA DE RESPOSTAS
+
 function responder(comando) {
     const texto = comando.toLowerCase().trim();
 
@@ -195,37 +260,63 @@ function responder(comando) {
         texto.includes("olá") ||
         texto.includes("oi") ||
         texto.includes("bom dia") ||
-        texto.includes("boa tarde")
+        texto.includes("boa tarde") ||
+        texto.includes("boa noite")
     ) {
-        return "Olá! É um prazer falar com você novamente. BAGLEY está pronto para ajudar.";
+        return "Olá! É um prazer falar com você novamente. FRIDAY está pronta para ajudar.";
     }
 
-    if (texto.includes("seu nome") || texto.includes("quem é você")) {
-        return "Meu nome é BAGLEY. Sou seu assistente pessoal e estou pronto para receber suas instruções.";
+    if (
+        texto.includes("seu nome") ||
+        texto.includes("quem é você")
+    ) {
+        return "Meu nome é FRIDAY. Sou sua assistente pessoal e estou pronta para receber suas instruções.";
     }
 
-    if (texto.includes("horas") || texto.includes("horário")) {
-        return "Agora são " + new Date().toLocaleTimeString("pt-BR", {
-            hour: "2-digit",
-            minute: "2-digit"
-        }) + ".";
+    if (
+        texto.includes("horas") ||
+        texto.includes("horário")
+    ) {
+        return "Agora são " +
+            new Date().toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit"
+            }) + ".";
     }
 
-    if (texto.includes("data") || texto.includes("dia de hoje")) {
-        return "Hoje é " + new Date().toLocaleDateString("pt-BR") + ".";
+    if (
+        texto.includes("data") ||
+        texto.includes("dia de hoje")
+    ) {
+        return "Hoje é " +
+            new Date().toLocaleDateString("pt-BR", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }) + ".";
     }
 
-    if (texto.includes("ajuda") || texto.includes("comandos")) {
-        return "Você pode me perguntar meu nome, pedir as horas, consultar a data ou simplesmente conversar comigo. Ainda estou em desenvolvimento.";
+    if (
+        texto.includes("ajuda") ||
+        texto.includes("comandos")
+    ) {
+        return "Você pode me perguntar meu nome, pedir as horas, consultar a data ou conversar comigo. Ainda estou em desenvolvimento.";
     }
 
-    if (texto.includes("obrigado") || texto.includes("obrigada")) {
+    if (
+        texto.includes("obrigado") ||
+        texto.includes("obrigada")
+    ) {
         return "Sempre à disposição. Pode contar comigo.";
     }
 
     return "Recebi sua solicitação: " + comando +
-    ". Ainda estou aprendendo novas funções. Em breve poderei ajudar com isso.";
+        ". Ainda estou aprendendo novas funções. Em breve poderei ajudar com isso.";
 }
+
+
+// SISTEMA DE VOZ
 
 function falar(mensagem) {
     if (!("speechSynthesis" in window)) {
@@ -236,6 +327,7 @@ function falar(mensagem) {
     window.speechSynthesis.cancel();
 
     const fala = new SpeechSynthesisUtterance(mensagem);
+
     fala.lang = "pt-BR";
     fala.rate = 0.93;
     fala.pitch = 0.85;
@@ -243,19 +335,17 @@ function falar(mensagem) {
 
     const vozes = window.speechSynthesis.getVoices();
 
-    const vozMasculina = vozes.find(voz =>
-        voz.lang.toLowerCase().startsWith("pt-br") &&
-        /male|mascul|daniel|ricardo|antonio|lucas|jorge/i.test(voz.name)
-    );
-
     const vozPortugues = vozes.find(voz =>
         voz.lang.toLowerCase().startsWith("pt-br")
     );
 
-    fala.voice = vozMasculina || vozPortugues || null;
+    fala.voice = vozPortugues || null;
 
     window.speechSynthesis.speak(fala);
 }
+
+
+// ENVIAR COMANDO
 
 function enviarComando() {
     const campo = document.getElementById("comando");
@@ -267,18 +357,23 @@ function enviarComando() {
 
     const mensagem = responder(comando);
 
-    resposta.innerText = "BAGLEY: " + mensagem;
+    resposta.innerText = "FRIDAY: " + mensagem;
 
     falar(mensagem);
 
     campo.value = "";
 }
 
-document.getElementById("comando").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        enviarComando();
-    }
-});
+
+// ENTER PARA ENVIAR
+
+document.getElementById("comando")
+    .addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            enviarComando();
+        }
+    });
+
 </script>
 
 </body>
