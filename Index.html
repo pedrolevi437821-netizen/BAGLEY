@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAGLEY - Assistente Virtual</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080d18;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #36a9ff;
+            font-size: 42px;
+            letter-spacing: 6px;
+        }
+
+        .status {
+            color: #00d68f;
+            margin: 20px 0;
+        }
+
+        .message {
+            background: #151f30;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #36a9ff;
+            background: #111a29;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #087bd1;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>BAGLEY</h1>
+
+        <p class="status">● SISTEMA INICIALIZADO</p>
+
+        <div class="message">
+            Olá! Sou o BAGLEY.
+            <br><br>
+            Estou aguardando suas instruções.
+        </div>
+
+        <input
+            type="text"
+            id="comando"
+            placeholder="Digite um comando..."
+        >
+
+        <button onclick="enviarComando()">
+            Enviar
+        </button>
+
+        <p id="resposta"></p>
+
+    </div>
+
+    <script>
+        function enviarComando() {
+            const comando = document.getElementById("comando").value;
+
+            if (comando.trim() === "") {
+                return;
+            }
+
+            document.getElementById("resposta").innerText =
+                "Comando recebido: " + comando;
+
+            document.getElementById("comando").value = "";
+        }
+    </script>
+</body>
+</html>
