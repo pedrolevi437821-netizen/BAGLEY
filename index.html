@@ -2,113 +2,206 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BAGLEY - Assistente Virtual</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAGLEY | AI SYSTEM</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            background: #080d18;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #14212a 0%, #080c10 55%, #020304 100%);
+    color: #e8f5f5;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
 
-        .container {
-            width: 90%;
-            max-width: 500px;
-            text-align: center;
-            padding: 30px;
-        }
+/* Grade tecnológica */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,220,190,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,220,190,.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
 
-        h1 {
-            color: #36a9ff;
-            font-size: 42px;
-            letter-spacing: 6px;
-        }
+/* Linhas de monitoramento */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,.18) 4px
+    );
+    pointer-events: none;
+}
 
-        .status {
-            color: #00d68f;
-            margin: 20px 0;
-        }
+.container {
+    width: 90%;
+    max-width: 560px;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
 
-        .message {
-            background: #151f30;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 25px 0;
-        }
+.logo {
+    width: 230px;
+    max-width: 75%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(0,220,190,.22));
+}
 
-        input {
-            width: 100%;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #36a9ff;
-            background: #111a29;
-            color: white;
-            font-size: 16px;
-        }
+h1 {
+    margin: 5px 0 12px;
+    font-size: 38px;
+    letter-spacing: 12px;
+    color: #e7eeee;
+    text-shadow: 0 0 15px rgba(0,220,190,.35);
+}
 
-        button {
-            margin-top: 12px;
-            padding: 13px 25px;
-            border: none;
-            border-radius: 10px;
-            background: #087bd1;
-            color: white;
-            font-size: 16px;
-        }
-    </style>
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #638e91;
+    margin-bottom: 35px;
+}
+
+.status {
+    color: #00e0b0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 20px 0;
+}
+
+.message {
+    background: rgba(10,25,30,.8);
+    border: 1px solid rgba(0,220,190,.25);
+    padding: 22px;
+    margin: 20px 0;
+    line-height: 1.7;
+    box-shadow: 0 0 25px rgba(0,220,190,.06);
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #147b77;
+    background: rgba(3,12,16,.9);
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00e0b0;
+    box-shadow: 0 0 12px rgba(0,220,190,.2);
+}
+
+button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #00b99b;
+    background: rgba(0,185,155,.12);
+    color: #00e0b0;
+    font-size: 14px;
+    letter-spacing: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(0,185,155,.25);
+}
+
+#resposta {
+    color: #9bdad0;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    margin-top: 45px;
+    color: #496366;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 480px) {
+    .logo {
+        width: 190px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <div class="container">
+<div class="container">
 
-        <h1>BAGLEY</h1>
+    <img src="bagley-logo.png" alt="Logo BAGLEY" class="logo">
 
-        <p class="status">● SISTEMA INICIALIZADO</p>
+    <h1>BAGLEY</h1>
 
-        <div class="message">
-            Olá! Sou o BAGLEY.
-            <br><br>
-            Estou aguardando suas instruções.
-        </div>
+    <div class="subtitle">ARTIFICIAL INTELLIGENCE SYSTEM</div>
 
-        <input
-            type="text"
-            id="comando"
-            placeholder="Digite um comando..."
-        >
+    <p class="status">● SISTEMA INICIALIZADO</p>
 
-        <button onclick="enviarComando()">
-            Enviar
-        </button>
-
-        <p id="resposta"></p>
-
+    <div class="message">
+        Olá! Sou o BAGLEY.
+        <br>
+        Estou aguardando suas instruções.
     </div>
 
-    <script>
-        function enviarComando() {
-            const comando = document.getElementById("comando").value;
+    <input
+        type="text"
+        id="comando"
+        placeholder="Digite um comando..."
+    >
 
-            if (comando.trim() === "") {
-                return;
-            }
+    <button onclick="enviarComando()">ENVIAR</button>
 
-            document.getElementById("resposta").innerText =
-                "Comando recebido: " + comando;
+    <p id="resposta"></p>
 
-            document.getElementById("comando").value = "";
-        }
-    </script>
+    <div class="footer">
+        BAGLEY SYSTEM // ONLINE
+    </div>
+
+</div>
+
+<script>
+function enviarComando() {
+    const campo = document.getElementById("comando");
+    const comando = campo.value;
+
+    if (comando.trim() === "") {
+        return;
+    }
+
+    document.getElementById("resposta").innerText =
+        "Comando recebido: " + comando;
+
+    campo.value = "";
+}
+</script>
+
 </body>
 </html>
